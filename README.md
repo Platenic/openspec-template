@@ -24,17 +24,21 @@ A **technology-agnostic, zero-Python** GitHub repository template combining **Op
 ## Quickstart
 
 1. Click **Use this template** on GitHub to create your new repository, then clone it.
-2. Install the [`openspec-guard`](https://github.com/Platenic/openspec-guard) CLI once per machine:
+2. Install the [`openspec-guard`](https://pypi.org/project/openspec-guard/) CLI once per machine:
    ```bash
+   pipx install openspec-guard
+   # or
+   uv tool install openspec-guard
+   # or isolated venv + symlinks in ~/.local/bin (avoids PEP 668 conflicts)
    VENV="${XDG_DATA_HOME:-$HOME/.local/share}/openspec-guard/venv"
    python3 -m venv "$VENV"
-   "$VENV/bin/pip" install --upgrade "git+https://github.com/Platenic/openspec-guard.git@v1"
+   "$VENV/bin/pip" install --upgrade "openspec-guard>=1,<2"
    mkdir -p "$HOME/.local/bin"
    for bin in openspec-guard openspec-spec openspec-semantic-audit openspec-configure-ruleset; do
      ln -sf "$VENV/bin/$bin" "$HOME/.local/bin/$bin"
    done
    ```
-   *(Or use `pipx install "git+https://github.com/Platenic/openspec-guard.git@v1"`.)*
+   *(Alternative from GitHub: `pipx install "git+https://github.com/Platenic/openspec-guard.git@v1"`.)*
 3. Enable local git hooks and scaffold/refresh Antigravity workspace slash commands:
    ```bash
    ./spec init

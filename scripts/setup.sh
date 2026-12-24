@@ -7,8 +7,10 @@ cd "$REPO_ROOT"
 if ! command -v openspec-guard >/dev/null 2>&1; then
   echo "ERROR: 'openspec-guard' CLI is required on PATH." >&2
   echo "Install with:" >&2
+  echo '  pipx install openspec-guard' >&2
+  echo '  # or isolated venv:' >&2
   echo '  VENV="${XDG_DATA_HOME:-$HOME/.local/share}/openspec-guard/venv"' >&2
-  echo '  python3 -m venv "$VENV" && "$VENV/bin/pip" install --upgrade "git+https://github.com/Platenic/openspec-guard.git@v1"' >&2
+  echo '  python3 -m venv "$VENV" && "$VENV/bin/pip" install --upgrade "openspec-guard>=1,<2"' >&2
   echo '  mkdir -p "$HOME/.local/bin" && for b in openspec-guard openspec-spec openspec-semantic-audit openspec-configure-ruleset; do ln -sf "$VENV/bin/$b" "$HOME/.local/bin/$b"; done' >&2
   exit 1
 fi
