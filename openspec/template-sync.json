@@ -9,6 +9,7 @@
     ".githooks",
     ".agents/skills",
     ".github/workflows/spec-semantic-audit.yml",
+    ".github/workflows/single-open-pr.yml",
     "docs/WORKFLOW.md",
     "openspec/schemas/spec-as-source",
     "scripts/setup.sh"
