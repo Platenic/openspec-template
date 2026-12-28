@@ -48,9 +48,9 @@ Execute the approved specification strictly under the Spec-as-Source contract in
    - In CI or API-key environments (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `GEMINI_API_KEY`), `--semantic` remains optionally available for automated LLM auditing.
 
 5. **Archive, lock, verify, test, and commit**:
-   - Run:
+   - Export `SPEC_AGENT` matching your active agent/harness (for example `claude-code`, `antigravity`, `codex`, `cursor`, or `copilot`) or pass `--agent <agent-name>` directly, then run:
      ```bash
-     ./spec finish [change-id] --agent antigravity
+     ./spec finish [change-id] --agent "${SPEC_AGENT:-<agent-name>}"
      ```
      (Pass `--semantic` to additionally run the optional API-key LLM semantic drift audit before committing, `--no-commit` if the user explicitly asked not to commit, or `--reason "<explanation>"` for a pure bugfix regeneration where the canonical spec was already exact and unambiguous.)
    - Fix any strict validation, drift, header, traceability, semantic audit, or test failures and re-run until green.

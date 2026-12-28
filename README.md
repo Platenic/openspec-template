@@ -39,7 +39,7 @@ A **technology-agnostic, zero-Python** GitHub repository template combining **Op
    done
    ```
    *(Alternative from GitHub: `pipx install "git+https://github.com/Platenic/openspec-guard.git@v1"`.)*
-3. Enable local git hooks and scaffold/refresh Antigravity workspace slash commands:
+3. Enable local git hooks and scaffold/refresh agent workspace slash commands (`.agents/skills/` & `.claude/skills`):
    ```bash
    ./spec init
    ```

@@ -6,7 +6,7 @@ The repository includes a **`./spec`** workflow CLI that orchestrates `git`, `op
 
 | Command | Who | Orchestrates |
 | --- | --- | --- |
-| `./spec init` | Human | `./scripts/setup.sh` + scaffold Antigravity workspace skills under `.agents/skills/` |
+| `./spec init` | Human | `./scripts/setup.sh` + scaffold agent workspace skills under `.agents/skills/` & `.claude/skills` |
 | `./spec status` | Anyone | Git branch/dirty/upstream state + `openspec-guard` status + next-step hint |
 | `./spec new <change-id>` | Human | `git checkout -b feat/<change-id>` + `openspec new change <change-id>` (or template scaffold) |
 | `./spec propose [change-id]` | Human | `openspec-guard validate --strict` + `openspec validate --all --strict` + `git add` + `git commit` |
@@ -105,16 +105,16 @@ Runs `./spec check` (which automatically runs `openspec-semantic-audit` whenever
 
 ---
 
-## 2. Antigravity Slash Commands
+## 2. Agent Slash Commands & Skills
 
-`./spec init` scaffolds seven repo-level Antigravity workspace skills under `.agents/skills/<name>/SKILL.md` (committed to git so fresh clones have them immediately) without modifying `openspec/config.yaml` or the `spec-as-source` schema:
+`./spec init` scaffolds seven repo-level workspace skills under `.agents/skills/<name>/SKILL.md` and links `.claude/skills -> ../.agents/skills` (committed to git so fresh clones work out of the box in Antigravity, Claude Code, and other compatible agents) without modifying `openspec/config.yaml` or the `spec-as-source` schema:
 
 | Slash Command | Purpose |
 | --- | --- |
 | `/spec-bootstrap <target platform & tech stack>` | Configures a freshly cloned repo for your stack by updating `openspec/config.yaml`, `openspec/spec-policy.json`, optional test runner scripts, `.gitignore`, and `.github/workflows/spec-guard.yml` without modifying `src/` or `tests/`. |
 | `/spec-draft <change-id> [description]` | Runs `./spec new` if needed, asks clarifying questions, drafts `proposal.md`, delta specs, `design.md`, and `tasks.md`, and validates strictly without touching `src/` or `tests/`. |
 | `/spec-review [change-id or capability]` | Audits an active change or canonical spec for strict format compliance, unique `[REQ-XXX]` IDs, ambiguity, edge cases, and Rebuild Test readiness. |
-| `/spec-implement [change-id]` | Syncs canonical specs, generates code/tests with `GENERATED FROM SPEC:` headers and `[REQ-XXX]` traceability, requires `/spec-audit` to pass, and runs `./spec finish --agent antigravity`. |
+| `/spec-implement [change-id]` | Syncs canonical specs, generates code/tests with `GENERATED FROM SPEC:` headers and `[REQ-XXX]` traceability, requires `/spec-audit` to pass, and runs `./spec finish --agent "${SPEC_AGENT:-<agent-name>}"`. |
 | `/spec-refine <capability> [change]` | Updates a small, focused canonical spec directly under `openspec/specs/`, validates strictly, and points you to `./spec propose --canonical` + `/spec-implement`. |
 | `/spec-audit [flags]` | Runs `./spec audit` and delegates to a fresh read-only review subagent (no external LLM API key required) to verify zero semantic drift before committing, pushing, or opening a PR. |
 | `/spec-sync-template [--check]` | Checks and applies reusable upstream template improvements from `openspec/template-sync.json` while preserving project-owned files and stack CI customizations. |
