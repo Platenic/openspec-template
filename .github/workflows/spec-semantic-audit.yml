@@ -2,6 +2,7 @@ name: Spec Semantic Drift Audit
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     paths:
       - "openspec/specs/**"
@@ -18,6 +19,7 @@ jobs:
     name: Semantic Drift Audit
     uses: Platenic/openspec-guard/.github/workflows/reusable-spec-semantic-audit.yml@v1
     with:
+      skip-drafts: true
       anthropic-model: ${{ vars.ANTHROPIC_MODEL }}
       openai-model: ${{ vars.OPENAI_MODEL }}
       gemini-model: ${{ vars.GEMINI_MODEL }}
